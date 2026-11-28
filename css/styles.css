@@ -1,0 +1,1496 @@
+/* "base" holds layout and shared components. "elements" holds one-off styles for
+   single elements; it is declared second so it wins, the way inline styles used to. */
+@layer base, elements;
+/* About and case study pages. Every value comes from tokens.css; the header and theme
+   toggle come from base.css. */
+.inner {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+@layer base {
+  /* In-page links glide to their target */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    margin: 0;
+  }
+  a {
+    color: inherit;
+  }
+  .sans {
+    font-family: var(--font);
+    font-stretch: 100%;
+  }
+  /* Case studies and About */
+  .serif {
+    font-family: var(--font);
+  }
+  /* About: contact links */
+  .statement {
+    margin: 0;
+    max-width: 1060px;
+    font-family: var(--font);
+    font-weight: var(--w-regular);
+    font-size: var(--fs-h1);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--track-title);
+  }
+  /* Case studies and About */
+  .wrap {
+    max-width: var(--wrap-max);
+    margin: 0 auto;
+    padding: 0 var(--space-48);
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-64);
+    align-items: center;
+    padding-top: var(--space-48);
+  }
+  .title {
+    margin: var(--space-32) 0 var(--space-32);
+    font-family: var(--font);
+    font-weight: var(--w-regular);
+    font-size: var(--fs-h1);
+    line-height: var(--lh-tight);
+    color: var(--text);
+  }
+  .lead {
+    margin: 0;
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--text);
+  }
+  .img {
+    position: relative;
+    border-radius: var(--radius-md);
+    background: var(--tile);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .img span {
+    max-width: 70%;
+    font-family: var(--font);
+    font-size: var(--fs-caption);
+    line-height: var(--lh-ui);
+    color: var(--soft);
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: var(--space-8) var(--space-16);
+    padding: var(--space-48) 0 0;
+    font-family: var(--font);
+    font-size: var(--fs-small);
+    line-height: var(--lh-ui);
+    color: var(--text);
+    max-width: var(--measure);
+  }
+  .meta dt {
+    color: var(--soft);
+  }
+  .meta dd {
+    margin: 0;
+  }
+  .quote {
+    margin: 0 auto;
+    max-width: 1000px;
+    text-align: center;
+    font-family: var(--font);
+    font-weight: var(--w-regular);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+    color: var(--text);
+  }
+  .attr {
+    margin: var(--space-24) 0 0;
+    text-align: center;
+    font-family: var(--font);
+    font-size: var(--fs-small);
+    color: var(--soft);
+  }
+  .sec {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-48);
+    align-items: start;
+  }
+  .sec h2 {
+    margin: 0;
+    font-family: var(--font);
+    font-weight: var(--w-regular);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+    color: var(--text);
+  }
+  .sec p {
+    margin: 0 0 var(--space-16);
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--text);
+  }
+  .trade {
+    font-family: var(--font) !important;
+    font-size: var(--fs-small) !important;
+    color: var(--text) !important;
+  }
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-20);
+  }
+  .strip .img {
+    height: var(--frame-sm);
+  }
+  .big {
+    margin: 0;
+    max-width: 1100px;
+    font-family: var(--font);
+    font-weight: var(--w-regular);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+    color: var(--text);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-32);
+    margin-top: var(--space-40);
+  }
+  .stats div {
+    font-family: var(--font);
+    font-size: var(--fs-small);
+    font-weight: var(--w-regular);
+    line-height: var(--lh-ui);
+    color: var(--soft);
+  }
+  .stats b {
+    display: block;
+    margin: 0 0 var(--space-8);
+    font-family: var(--font);
+    font-weight: var(--w-regular);
+    font-size: var(--fs-h1);
+    line-height: 1;
+    letter-spacing: var(--track-title);
+    color: var(--result);
+  }
+  .box {
+    border: var(--line) solid var(--outline);
+    border-radius: var(--radius-sm);
+    padding: var(--space-12) var(--space-16);
+    font-family: var(--font);
+    font-size: var(--fs-small);
+    font-weight: var(--w-regular);
+    color: var(--text);
+    background: var(--tile);
+  }
+  .hop {
+    font-family: var(--font);
+    font-size: var(--fs-caption);
+    font-weight: var(--w-regular);
+    color: var(--friction);
+    padding: var(--space-8) 0 var(--space-8) var(--space-16);
+  }
+  @media (max-width: 760px) {
+    .wrap {
+      padding: 0 var(--space-20);
+    }
+    .intro,
+    .sec {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-32);
+    }
+    .strip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .diagram {
+      flex-direction: column;
+    }
+  }
+  /* All pages */
+  @media (max-width: 760px) {
+    main
+      :is(
+        .cols-2,
+    .cols-3,
+    .cols-3-flush,
+    .cols-4,
+    .cols-4-gap,
+    .jm-phases,
+    .strip-pair,
+    .strip-single,
+    .strip-single-round
+      ):not(.strip) {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    main .strip {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: var(--space-32) !important;
+    }
+    main :is(.diagram-row, .panel, .panel-centre) {
+      padding: var(--space-20) !important;
+    }
+    main :is(.jm-stage, .jm-stage-flat) {
+      border-left: var(--line) solid var(--outline) !important;
+    }
+    main .diagram-row {
+      gap: var(--space-24) !important;
+    }
+    .box {
+      font-size: var(--fs-small);
+    }
+  }
+  /* Crewcast */
+  @media (max-width: 760px) {
+    .intro .vidframe {
+      height: auto !important;
+      padding: var(--space-16) !important;
+      border-radius: var(--radius-lg) !important;
+    }
+  }
+  /* Case studies and About */
+  main .diagram,
+  main
+    :is(
+      .box-accent,
+  .box-centred-accent,
+  .box-light-accent,
+  .diagram-row,
+  .journey-panel,
+  .panel,
+  .panel-centre
+    ) {
+    font-weight: var(--w-regular);
+  }
+  .backlink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: 32px;
+    font-family: var(--font);
+    font-size: var(--fs-small);
+    font-weight: var(--w-regular);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .backlink svg {
+    transition: transform var(--dur-fast) ease-out;
+  }
+  .backlink:hover svg {
+    transform: translateX(-3px);
+  }
+  .backlink:hover {
+    color: var(--result);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .backlink svg {
+      transition: none;
+    }
+  }
+  main .strip.one {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@layer elements {
+  /* All pages */
+  .nav-shell {
+    background: var(--bg);
+    color: var(--text);
+  }
+  /* Case studies and About */
+  .backinner-pad {
+    padding: var(--space-4) var(--bar-inset);
+  }
+  .backbar-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    background: var(--bg);
+    border-bottom: var(--line) solid var(--rule);
+  }
+  /* About */
+  .job-title {
+    display: block;
+    font-size: var(--fs-small);
+    font-weight: var(--w-bold);
+  }
+  .job-place {
+    font-size: var(--fs-small);
+    font-weight: var(--w-regular);
+    color: var(--soft);
+  }
+  .cv-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: var(--space-16);
+    padding: var(--space-16) 0;
+    border-top: var(--line) solid var(--rule);
+  }
+  .cv-date {
+    font-size: var(--fs-caption);
+    color: var(--soft);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .plain-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .edu-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: var(--space-16);
+    padding: var(--space-16) 0;
+    border-top: var(--line) solid var(--rule);
+  }
+  .edu-date {
+    font-size: var(--fs-caption);
+    color: var(--soft);
+    text-align: right;
+  }
+  .intro-top {
+    align-items: start;
+  }
+  .portrait-frame {
+    height: 264px;
+    overflow: hidden;
+    width: 100%;
+    border-radius: 0;
+    padding-top: var(--space-32);
+    background: none;
+  }
+  .portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 40%;
+    display: block;
+    border-radius: 0;
+  }
+  .min-w-0 {
+    min-width: 0;
+  }
+  .lead-fluid {
+    width: auto;
+    max-width: 100%;
+  }
+  .cv-date-auto {
+    font-size: var(--fs-caption);
+    color: var(--soft);
+    text-align: right;
+    width: auto;
+    white-space: nowrap;
+  }
+  /* Cabin crew */
+  .jm-cell {
+    padding: var(--space-8) var(--space-8);
+    border-top: var(--line) solid var(--rule);
+    font-family: var(--font);
+    font-size: var(--fs-caption);
+    font-weight: var(--w-regular);
+    line-height: var(--lh-ui);
+    color: var(--text);
+    overflow-wrap: anywhere;
+    display: flex;
+    align-items: center;
+  }
+  .text-rust {
+    color: var(--friction);
+  }
+  .jm-stage {
+    border-radius: 0;
+    border-left: none;
+    margin-bottom: var(--space-8);
+    padding: var(--space-8) var(--space-8);
+    font-weight: var(--w-bold);
+    font-size: var(--fs-caption);
+    overflow-wrap: anywhere;
+  }
+  .tools-note {
+    font-size: var(--fs-caption);
+    color: var(--soft);
+    margin: 0;
+  }
+  .ruled-top {
+    border-top: var(--line) solid var(--rule);
+    padding-top: var(--space-12);
+  }
+  .jm-rowhead {
+    padding: var(--space-8) var(--space-8) var(--space-8) 0;
+    border-top: var(--line) solid var(--rule);
+    font-family: var(--font);
+    font-size: var(--fs-caption);
+    font-weight: var(--w-bold);
+    color: var(--soft);
+    display: flex;
+    align-items: center;
+  }
+  .img-h420 {
+    height: var(--frame-sm);
+  }
+  .jm-stage-flat {
+    border-radius: 0;
+    border-left: none;
+  }
+  .mood-neutral {
+    font-weight: var(--w-bold);
+    color: var(--soft);
+  }
+  .mood-positive {
+    font-weight: var(--w-bold);
+    color: var(--result);
+  }
+  .img-h640 {
+    height: var(--frame-lg);
+  }
+  .hero-img-cabin {
+    width: 100%;
+    height: var(--frame-lg);
+    object-fit: cover;
+    padding: 0;
+    box-sizing: border-box;
+    display: block;
+    object-position: 50% 79.5876%;
+  }
+  .cols-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24) var(--space-48);
+    margin-top: var(--space-48);
+  }
+  .map-img {
+    width: var(--frame-lg);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 640 / 426;
+    object-fit: cover;
+    padding: 0;
+    box-sizing: border-box;
+    display: block;
+  }
+  .jm-phases {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+  .jm-phase {
+    border-radius: 0;
+  }
+  .aside-right {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-16);
+  }
+  .box-aside {
+    font-weight: var(--w-regular);
+    border-style: dashed;
+    width: 267px;
+  }
+  .findings-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-32);
+    margin-top: var(--space-40);
+    align-items: stretch;
+  }
+  .journey-panel {
+    margin-top: 0;
+    padding: var(--space-24);
+    background: var(--tile);
+    border-radius: var(--radius-md);
+    flex: 1 1 560px;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  .journey-scroll {
+    overflow-x: visible;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .journey-grid {
+    display: grid;
+    grid-template-columns: 84px repeat(6, minmax(0, 1fr));
+    min-width: 0;
+    flex: 1 1 auto;
+    grid-template-rows: auto repeat(4, minmax(0, 1fr));
+  }
+  .jm-corner {
+    padding: var(--space-8) var(--space-8);
+    font-size: var(--fs-caption);
+    overflow-wrap: anywhere;
+  }
+  .jm-stage-first {
+    border-radius: 0;
+    margin-bottom: var(--space-8);
+    padding: var(--space-8) var(--space-8);
+    font-weight: var(--w-bold);
+    font-size: var(--fs-caption);
+    overflow-wrap: anywhere;
+  }
+  .mood-frustrated {
+    font-weight: var(--w-bold);
+    color: var(--friction);
+  }
+  .caption-top-sm {
+    margin: var(--space-16) 0 0;
+    font-size: var(--fs-caption);
+    color: var(--soft);
+  }
+  .strip-side {
+    margin-top: 0;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1 1 360px;
+    min-width: 0;
+    align-self: stretch;
+  }
+  .img-card-sort {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 0;
+    box-sizing: border-box;
+    display: block;
+    position: static;
+    object-position: 50% 38.0624%;
+  }
+  .img-results {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 0;
+    box-sizing: border-box;
+    display: block;
+    object-position: 50.1537% 71.0295%;
+    object-view-box: inset(5.7649% 6.6526% 2.3513% 6.6936%);
+  }
+  .serif-summary {
+    margin: var(--space-48) 0 0;
+    max-width: var(--measure);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+  /* Cabin crew, Helios */
+  .col-heading {
+    margin: 0 0 var(--space-8);
+    font-size: var(--fs-small);
+    font-weight: var(--w-bold);
+  }
+  .col-text {
+    margin: 0;
+    font-size: var(--fs-large);
+    line-height: var(--lh-ui);
+  }
+  .panel {
+    margin-top: var(--space-48);
+    padding: var(--space-48);
+    background: var(--tile);
+    border-radius: var(--radius-md);
+  }
+  .cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-32);
+    margin-top: var(--space-48);
+    padding-top: var(--space-20);
+  }
+  .caption-top {
+    margin: var(--space-20) 0 0;
+    font-size: var(--fs-caption);
+    color: var(--soft);
+  }
+  .img-h560 {
+    height: var(--frame-md);
+  }
+  /* Crewcast */
+  .caption {
+    margin: 0;
+    font-size: var(--fs-caption);
+    color: var(--soft);
+  }
+  .img-stack {
+    height: auto;
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+  .img-fixed {
+    width: 100%;
+    height: var(--frame-sm);
+    object-fit: contain;
+    box-sizing: border-box;
+    display: block;
+  }
+  .vidframe-box {
+    height: var(--frame-lg);
+    background-color: var(--tile);
+    border-radius: var(--radius-lg);
+    padding: var(--space-40);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .vid {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    display: block;
+    border-radius: var(--radius-md);
+    border: var(--line) solid var(--rule);
+  }
+  .img-h420-stack {
+    height: var(--frame-sm);
+    background-color: transparent;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+  .img-h420-clear {
+    height: var(--frame-sm);
+    background-color: transparent;
+  }
+  .img-contain-plain {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    box-sizing: border-box;
+    display: block;
+  }
+  .caption-plain {
+    margin: 0;
+    font-size: var(--fs-caption);
+    color: var(--soft);
+  }
+  .img-auto-clear {
+    height: auto;
+    background-color: transparent;
+  }
+  .caption-centre {
+    margin: 0;
+    font-size: var(--fs-caption);
+    color: var(--soft);
+    text-align: center;
+  }
+  .cols-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-16);
+    margin-top: var(--space-48);
+  }
+  .box-light-accent {
+    font-weight: var(--w-regular);
+    background: var(--result);
+    border-color: var(--result);
+    color: var(--tile);
+  }
+  .caption-size {
+    font-size: var(--fs-caption);
+  }
+  /* Helios */
+  .svg-block {
+    display: block;
+  }
+  .col-text-ruled {
+    margin: 0;
+    font-size: var(--fs-large);
+    line-height: var(--lh-ui);
+    border-top: var(--line) solid var(--rule);
+    padding-top: var(--space-12);
+  }
+  .box-sub {
+    display: block;
+    font-weight: var(--w-regular);
+    font-size: var(--fs-small);
+    margin-top: var(--space-4);
+  }
+  .box-centred {
+    width: min(520px, 100%);
+    box-sizing: border-box;
+    text-align: center;
+  }
+  .img-h640-solid {
+    height: var(--frame-lg);
+    opacity: 1;
+  }
+  .hero-img-helios {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 0;
+    box-sizing: border-box;
+    display: block;
+    object-position: 0% 100%;
+  }
+  .centre-row {
+    display: flex;
+    justify-content: center;
+  }
+  .hop-centre {
+    text-align: center;
+    padding: 0px;
+  }
+  .centre-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .flow-note {
+    font-size: var(--fs-small);
+    color: var(--soft);
+    padding: var(--space-8) 0;
+  }
+  .cols-3-flush {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-24);
+    margin-top: 0;
+  }
+  .img-helios-research {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 0;
+    box-sizing: border-box;
+    display: block;
+    object-position: 0% 77.9817%;
+  }
+  .cols-4-gap {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-24);
+    margin-top: var(--space-32);
+  }
+  .strip-single-round {
+    margin-top: var(--space-40);
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    border-radius: var(--radius-lg);
+  }
+  .img-h560-round {
+    height: var(--frame-md);
+    border-radius: var(--radius-lg);
+  }
+  .img-helios-pivot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 0;
+    box-sizing: border-box;
+    display: block;
+    object-position: 50% 38.3004%;
+    border-radius: var(--radius-lg);
+  }
+  .panel-centre {
+    margin-top: var(--space-48);
+    padding: var(--space-48);
+    background: var(--tile);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .box-centred-accent {
+    width: min(520px, 100%);
+    box-sizing: border-box;
+    text-align: center;
+    background: var(--result);
+    border-color: var(--result);
+    color: var(--tile);
+  }
+  /* About: CV link */
+  .cv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  .cv-icon {
+    flex: none;
+  }
+  .plain-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .statement-sm {
+    font-size: var(--fs-lead);
+    width: auto;
+    margin: 0;
+  }
+  /* About */
+  .section-spaced-md {
+    padding-top: var(--case-gap);
+  }
+  /* Crewcast */
+  .stack-12 {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+  /* Material receipting */
+  .img-h560-clear {
+    height: var(--frame-md);
+    background-color: transparent;
+  }
+  .flex-fill {
+    flex: 1;
+    min-width: 0;
+  }
+  .title-light {
+    font-weight: 300;
+    font-style: normal;
+  }
+  .img-h640-clear {
+    height: var(--frame-lg);
+    background-color: transparent;
+  }
+  .img-h420-flat {
+    height: var(--frame-sm);
+    border-radius: 0;
+    background-color: #e6cdb200;
+  }
+  .img-h420-tint {
+    height: var(--frame-sm);
+    opacity: 1;
+    background-color: #e6cdb200;
+  }
+  .diagram-row {
+    display: flex;
+    gap: var(--space-48);
+    align-items: stretch;
+    margin-top: var(--space-32);
+    padding: var(--space-32);
+    background: var(--tile);
+    border-radius: var(--radius-md);
+  }
+  .connected-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin: var(--space-16) 0 0 var(--space-16);
+    padding-left: var(--space-16);
+    border-left: var(--line) dashed var(--outline);
+  }
+  /* Material receipting, Cabin crew */
+  .img-contain {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0;
+    box-sizing: border-box;
+    display: block;
+  }
+  .caption-lead {
+    margin: 0 0 var(--space-16);
+    font-size: var(--fs-caption);
+    color: var(--soft);
+  }
+  /* Material receipting, Crewcast */
+  .trade-light {
+    font-weight: var(--w-regular);
+    opacity: 0.6;
+  }
+  .img-contain-pad {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: var(--space-16);
+    box-sizing: border-box;
+    display: block;
+  }
+  .img-contain-flush {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    box-sizing: border-box;
+    display: block;
+  }
+  /* Material receipting, Crewcast, Cabin crew */
+  .strip-pair {
+    margin-top: var(--space-32);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Material receipting, Crewcast, Cabin crew, Helios */
+  .section-spaced {
+    padding-top: var(--case-gap);
+  }
+  .note-muted {
+    font-size: var(--fs-caption);
+    color: var(--soft);
+  }
+  .strip-single {
+    margin-top: var(--space-32);
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .section-last {
+    padding-top: var(--case-gap);
+    padding-bottom: var(--space-96);
+  }
+  .nextcase-section {
+    padding-top: var(--space-64);
+    padding-bottom: var(--space-64);
+  }
+  .nextcase-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-24);
+    border-top: var(--line) solid var(--text);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .nextcase-title {
+    font-size: var(--fs-h2);
+    font-weight: var(--w-regular);
+    line-height: var(--lh-heading);
+  }
+  /* Material receipting, Crewcast, Helios */
+  .box-light {
+    font-weight: var(--w-regular);
+  }
+  /* Material receipting, Helios */
+  .hop-flush {
+    padding-left: 0;
+  }
+  .box-accent {
+    background: var(--result);
+    border-color: var(--result);
+    color: var(--tile);
+  }
+  /* Phones: every case study */
+  @media (max-width: 760px) {
+    /* Images stack in one column, full width and at their own shape, so wide ones lose the empty bands */
+    .inner .img {
+      height: auto;
+    }
+    .inner .img img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+    }
+    .inner .img .caption,
+    .inner .img .caption-plain {
+      text-align: center;
+    }
+    .findings-row {
+      flex-direction: column;
+    }
+    .strip-side {
+      flex-basis: auto;
+    }
+  }
+  /* Phones: Cabin crew journey reads top to bottom, one stage at a time */
+  @media (max-width: 760px) {
+    .journey-grid {
+      display: flex;
+      flex-direction: column;
+    }
+    /* The corner and the row names; each cell carries its row name instead */
+    .journey-grid > :nth-child(7n + 1) {
+      display: none;
+    }
+    .journey-grid > :nth-child(7n + 2) {
+      order: 1;
+    }
+    .journey-grid > :nth-child(7n + 3) {
+      order: 2;
+    }
+    .journey-grid > :nth-child(7n + 4) {
+      order: 3;
+    }
+    .journey-grid > :nth-child(7n + 5) {
+      order: 4;
+    }
+    .journey-grid > :nth-child(7n + 6) {
+      order: 5;
+    }
+    .journey-grid > :nth-child(7n + 7) {
+      order: 6;
+    }
+    .journey-grid > [role="columnheader"] {
+      margin: var(--space-24) 0 0;
+    }
+    .journey-grid > .jm-stage-first {
+      margin-top: 0;
+    }
+    .jm-cell {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: var(--space-12);
+      align-items: baseline;
+    }
+    .jm-cell::before {
+      font-weight: var(--w-bold);
+      color: var(--soft);
+    }
+    .jm-cell:nth-child(n + 9):nth-child(-n + 14)::before {
+      content: "Looking for";
+    }
+    .jm-cell:nth-child(n + 16):nth-child(-n + 21)::before {
+      content: "Feeling";
+    }
+    .jm-cell:nth-child(n + 23):nth-child(-n + 28)::before {
+      content: "Pain point";
+    }
+    .jm-cell:nth-child(n + 30):nth-child(-n + 35)::before {
+      content: "Opportunity";
+    }
+  }
+  /* Phones: Helios problem diagram becomes a tree, since the three boxes stack */
+  @media (max-width: 760px) {
+    .panel .centre-row {
+      justify-content: flex-start;
+    }
+    .panel .centre-stack {
+      align-items: flex-start;
+      margin-left: var(--space-16);
+      padding: var(--space-8) 0 var(--space-16) var(--space-16);
+      border-left: var(--line) solid var(--outline);
+    }
+    .panel .centre-stack .svg-block {
+      display: none;
+    }
+    .panel .cols-3-flush {
+      gap: var(--space-16);
+      padding-left: var(--space-32);
+    }
+    /* One continuous spine down the left of the boxes, lined up with the line above. It is
+       drawn once on the list, and the last box hides the part below its own tick. */
+    .panel .cols-3-flush {
+      position: relative;
+    }
+    .panel .cols-3-flush::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--space-16);
+      border-left: var(--line) solid var(--outline);
+    }
+    .panel .cols-3-flush > .box {
+      position: relative;
+    }
+    /* Tick from the spine into each box (measured from the box's outer edge) */
+    .panel .cols-3-flush > .box::before {
+      content: "";
+      position: absolute;
+      top: var(--space-24);
+      left: calc(var(--space-16) * -1 - var(--line));
+      width: var(--space-16);
+      border-top: var(--line) solid var(--outline);
+    }
+    .panel .cols-3-flush > .box:last-child::after {
+      content: "";
+      position: absolute;
+      top: calc(var(--space-24) + var(--line));
+      bottom: calc(var(--line) * -1);
+      left: calc(var(--space-16) * -1 - var(--line));
+      width: var(--space-2);
+      background: var(--tile);
+    }
+  }
+}
+
+/* Case study layout. Every section sits on one two-column grid: the heading in a narrow left
+   column, and the text, images and diagrams in
+   the right column, so pictures line up with the text they illustrate. Images show at their
+   own proportions instead of inside fixed-height frames. Wide diagrams, quotes and outcomes
+   span both columns. Phones get one column. The intro at the top keeps its own layout. */
+.case {
+  --case-cols: minmax(0, 4fr) minmax(0, 8fr);
+  --case-col-gap: var(--space-48);
+}
+/* Images at their own shape, with one corner radius. The intro keeps its framed picture. */
+.case :is(.section-spaced, .section-last) .img:has(img) {
+  display: block;
+  height: auto;
+  background: none;
+}
+.case :is(.section-spaced, .section-last) .img img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: initial;
+  padding: 0;
+  border-radius: var(--radius-md);
+}
+.case .strip {
+  align-items: start;
+  gap: var(--space-16);
+}
+.case .strip-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.case .caption {
+  margin-top: var(--space-8);
+  font-size: var(--fs-caption);
+  color: var(--soft);
+  text-align: left;
+}
+@media (min-width: 761px) {
+  /* Sections */
+  .case .section-spaced,
+  .case .section-last {
+    display: grid;
+    grid-template-columns: var(--case-cols);
+    column-gap: var(--case-col-gap);
+    align-items: start;
+  }
+  .case .section-spaced > *,
+  .case .section-last > * {
+    grid-column: 2;
+  }
+  .case .sec {
+    display: contents;
+  }
+  .case .sec > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+  }
+  .case .sec > div {
+    grid-column: 2;
+  }
+  .case .sec p:last-child {
+    margin-bottom: 0;
+  }
+  /* These need the full width */
+  .case :is(.quote, .attr, .big, .stats, .serif-summary, .panel, .panel-centre, .findings-row, .cols-4) {
+    grid-column: 1 / -1;
+  }
+  .case .big {
+    max-width: 28ch;
+  }
+  /* Four short text columns are too narrow beside a heading; two by two reads better */
+  .case .cols-4-gap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24) var(--space-32);
+  }
+  .case :is(.panel, .panel-centre, .findings-row, .cols-2, .cols-3, .cols-4, .cols-4-gap) {
+    margin-top: var(--space-32);
+  }
+}
+
+/* Split sections, wide screens only: the text (heading, paragraphs, short lists) on one side
+   and the section's pictures on the other, swapping sides from one section to the next.
+   Narrower screens keep the stacked
+   layout above. */
+.case .media > * + * {
+  margin-top: var(--space-16);
+}
+.case .media > :first-child {
+  margin-top: 0;
+}
+@media (min-width: 1000px) {
+  .case .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--space-64);
+  }
+  .case .split.flip {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .case .split > *,
+  .case .split .sec > h2,
+  .case .split .sec > div {
+    grid-column: 1;
+  }
+  .case .split.flip > *,
+  .case .split.flip .sec > h2,
+  .case .split.flip .sec > div {
+    grid-column: 2;
+  }
+  .case .split .sec > h2 {
+    grid-row: auto;
+    margin-bottom: var(--space-24);
+  }
+  .case .split > .media {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin: 0;
+  }
+  /* Pictures fill the height of their section's text and stay put. The text alone sets the
+     height: the picture column sizes to nothing, then stretches to the rows the text fills.
+     Each picture is cropped to its box. Diagrams built in HTML keep their own height. */
+  .case .split > .media:not(:has(.diagram-row)) {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    height: 0;
+    min-height: 100%;
+  }
+  .case .split > .media:not(:has(.diagram-row)) > * {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+  }
+  .case .split .media:not(:has(.diagram-row)) .strip {
+    grid-template-rows: minmax(0, 1fr);
+    height: 100%;
+    margin: 0;
+  }
+  .case .split .media:not(:has(.diagram-row)) .img {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .case .split .media:not(:has(.diagram-row)) .img > :not(img, .caption),
+  .case .split .media:not(:has(.diagram-row)) .stack-12 {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .case .split .media:not(:has(.diagram-row)) img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .case .split .media:not(:has(.diagram-row)) > img {
+    height: auto;
+  }
+  .case .split.flip > .media {
+    grid-column: 1;
+  }
+  .case .split .media > * {
+    margin-top: var(--space-16);
+  }
+  .case .split .media > :first-child {
+    margin-top: 0;
+  }
+  /* Short text lists stack in the narrower text column */
+  .case .split :is(.cols-2, .cols-3, .cols-4-gap) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-16);
+  }
+  .case .split .diagram-row {
+    gap: var(--space-24);
+    padding: var(--space-24);
+  }
+}
+
+/* Before/after comparison (Material receipting). Small boxes so it reads as a diagram, not
+   a form; the two labels carry the friction and result colours. On phones each half gets
+   its own panel, with the after panel outlined in the result colour. */
+.case .diagram-compare {
+  gap: var(--space-32);
+}
+.case .diagram-compare .caption-lead {
+  margin-bottom: var(--space-12);
+  font-size: var(--fs-caption);
+  font-weight: var(--w-bold);
+}
+.case .compare-before .caption-lead {
+  color: var(--friction);
+}
+.case .compare-after .caption-lead {
+  color: var(--result);
+}
+.case .diagram-compare .box {
+  padding: var(--space-6) var(--space-10);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-ui);
+}
+.case .diagram-compare .hop {
+  padding: var(--space-4) 0 var(--space-4) var(--space-10);
+  font-size: var(--fs-caption);
+}
+/* "connected in the background" is a note, not a pain point */
+.case .compare-after .hop {
+  color: var(--soft);
+}
+.case .diagram-compare .connected-list {
+  gap: var(--space-6);
+  margin: var(--space-10) 0 0 var(--space-10);
+  padding-left: var(--space-10);
+}
+@media (max-width: 760px) {
+  .case main .diagram-compare {
+    gap: var(--space-12) !important;
+    padding: 0 !important;
+    background: none;
+  }
+  .case .diagram-compare > div {
+    padding: var(--space-20);
+    border-radius: var(--radius-md);
+    background: var(--tile);
+  }
+  .case .diagram-compare > .compare-after {
+    outline: var(--line) solid var(--result);
+    outline-offset: calc(var(--line) * -1);
+  }
+  .case .diagram-compare .box {
+    font-size: var(--fs-caption);
+  }
+}
+
+/* Pictures first: a full-width row of pictures, then the heading and text underneath */
+.case .media-first > .media {
+  margin-bottom: var(--space-40);
+}
+@media (min-width: 761px) {
+  .case .media-first > .media {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .case .media-first .sec > h2 {
+    grid-row: 2 / span 5;
+  }
+}
+
+/* Stacked sections: heading and text, then full-width findings, then full-width pictures */
+.case .insight-cards {
+  gap: var(--space-16);
+}
+.case .insight-cards > div {
+  padding: var(--space-20) var(--space-24);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--tile);
+}
+.case .insight-cards .col-text {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--soft);
+}
+.case .stacked > .media {
+  margin-top: var(--space-32);
+}
+/* Journey table across the full width, the card sorting photo below it */
+.case .findings-stack {
+  flex-direction: column;
+  gap: var(--space-32);
+}
+.case .findings-stack > * {
+  flex: none;
+  width: 100%;
+}
+/* When text and pictures stack (tablets and phones), keep a clear gap above the pictures */
+@media (max-width: 999px) {
+  .case .split > .media {
+    margin-top: var(--space-32);
+  }
+}
+@media (min-width: 761px) {
+  /* Short columns run the full width, under the heading too */
+  .case .section-spaced:not(.split) > .cols-3,
+  .case .stacked > :is(.insight-cards, .media) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Helios problem tree: 16px text, a neutral top box, and a stem that stops short of it to show
+   the link to leadership was unclear. The label sits beside the stem in the friction colour. */
+.case .problem-tree .col-text {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+.case .problem-tree .flow-note {
+  color: var(--friction);
+}
+@media (min-width: 761px) {
+  .case .problem-tree .centre-stack {
+    position: relative;
+    width: 100%;
+  }
+  /* The label sits on the stem with the panel colour behind it, so the line reads as broken */
+  .case .problem-tree .flow-note {
+    position: absolute;
+    top: var(--space-6);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--space-2) var(--space-12);
+    background: var(--tile);
+    font-size: var(--fs-caption);
+    line-height: var(--lh-ui);
+    white-space: nowrap;
+  }
+}
+/* A short title at the top of a diagram */
+.case .diagram-title {
+  align-self: flex-start;
+  margin: 0 0 var(--space-24);
+  font-size: var(--fs-label);
+  font-weight: var(--w-bold);
+  color: var(--text);
+}
+/* Phones: the label sits across the spine with the panel colour behind it, so the line
+   reads as broken there too */
+@media (max-width: 760px) {
+  .case .problem-tree .flow-note {
+    position: relative;
+    margin: var(--space-8) 0;
+    margin-left: calc(var(--space-24) * -1);
+    padding: var(--space-2) var(--space-8);
+    background: var(--tile);
+    font-size: var(--fs-caption);
+    line-height: var(--lh-ui);
+  }
+}
+
+/* Phones: experience and education rows stack — role, place, then dates — so the role gets
+   the full width instead of squeezing beside the dates */
+@media (max-width: 760px) {
+  .cv-row,
+  .edu-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-20) 0;
+  }
+  .cv-row .job-place,
+  .edu-row .job-place {
+    display: block;
+    margin-top: var(--space-2);
+  }
+  :is(.cv-row, .edu-row) > :last-child {
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+
+/* Case study headings in the serif, matching the home page list */
+.case :is(.title, .sec > h2, .big, .nextcase-title) {
+  font-family: var(--font-serif);
+  font-weight: var(--w-regular);
+  letter-spacing: 0;
+}
+
+/* Previous case study on the left, next on the right; stacked on phones */
+.case-pager {
+  display: grid;
+  gap: var(--space-24);
+}
+@media (min-width: 761px) {
+  .case-pager {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-48);
+  }
+  .case-pager > .nextcase-link:not(.prevcase-link) {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+.case-pager > .nextcase-link {
+  padding-top: 0;
+  border-top: 0;
+}

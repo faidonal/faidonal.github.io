@@ -1,0 +1,135 @@
+/* Portfolio tokens: the one place every colour, size, space, radius and timing is set.
+   Change a value here and every page updates. */
+
+/* Colours. Dark is the default theme; light is chosen with the header toggle. */
+:root,
+[data-theme="dark"] {
+  --bg: #0f0f10; /* page ground */
+  --tile: #1a1a1c; /* tiles, panels, diagram boxes, image frames */
+  --tile-hover: #222225;
+  --text: #f2f2f0; /* headings and body */
+  --soft: #a3a3a0; /* secondary text, captions, icons */
+  --result: #7fd1a8; /* outcomes, highlights, focus ring */
+  --friction: #e8907f; /* pain points in case study diagrams */
+  --rule: #2a2a2d; /* dividers and outlines */
+  --notice: #e3c341; /* work-in-progress banner */
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f6f7f7;
+  --tile: #e9ebec;
+  --tile-hover: #e1e4e6;
+  --text: #121314;
+  --soft: #565b60;
+  --result: #136b45;
+  --friction: #a33a22;
+  --rule: #d8dbde;
+  --notice: #c9a400;
+  color-scheme: light;
+}
+
+:root {
+  /* Type: one family, two weights */
+  --font: "Manrope", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif; /* home project list */
+  --w-regular: 400;
+  --w-bold: 600;
+
+  /* Type scale. Sizes and their line heights sit on an 8px rhythm (16 on 24, 24 on 32, 40 on 48). */
+  --fs-statement: clamp(30px, 2.8vw, 44px); /* home statement */
+  --fs-h1: clamp(32px, 2.8vw, 40px); /* page titles, outcome figures: 40 on 48 */
+  --fs-h2: 24px; /* section headings, quotes: 24 on 32 */
+  --fs-h3: 24px; /* closing lines */
+  --fs-phrase: clamp(18px, 1.4vw, 22px); /* home project list */
+  --fs-lead: 24px; /* contact links, short leads */
+  --fs-statement-phone: 28px; /* home statement on phones */
+  --fs-body: 16px; /* reading paragraphs, intros: 16 on 24 */
+  --fs-large: 18px; /* tile titles, notes */
+  --fs-small: 16px; /* UI text, descriptions, diagram boxes */
+  --fs-label: 15px; /* header, meta lines, labels */
+  --fs-caption: 14px; /* captions and small print */
+
+  /* Line heights */
+  --lh-tight: 1.2; /* page titles */
+  --lh-heading: 1.3333; /* section headings */
+  --lh-statement: 1.15; /* home statement */
+  --lh-snug: 1.4; /* short leads */
+  --lh-ui: 1.5; /* labels, captions, UI text */
+  --lh-body: 1.5; /* reading paragraphs */
+
+  /* Letter spacing */
+  --track-tight: -0.025em; /* statement */
+  --track-heading: -0.02em;
+  --track-title: -0.01em;
+
+  /* Spacing, named by size in px */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-160: 160px;
+  --space-200: 200px;
+
+  /* Layout */
+  --gutter: var(--space-48); /* page side padding; 16px on phones */
+  --inset: max(var(--gutter), 12vw); /* home content side padding, inside the header width */
+  --page-max: 1600px; /* home and header width */
+  --bar-inset: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter))); /* full-width bars: content lines up with the header logo */
+  --wrap-max: 1100px; /* case study content width, close to the home content width */
+  --measure: 680px; /* reading width for long text */
+  --section-gap: var(--space-200); /* between home page sections; 80px on phones */
+  --case-gap: var(--space-120); /* between case study sections; 80px on phones */
+  --frame-sm: 280px; /* image frame heights */
+  --frame-md: 360px;
+  --frame-lg: 440px;
+
+  /* Shape */
+  --radius-sm: 4px; /* focus ring, small boxes */
+  --radius-md: 8px; /* media inside frames */
+  --radius-lg: 14px; /* tiles and frames */
+  --radius-round: 50%;
+  --line: 1px; /* dividers */
+  --line-strong: 1.5px; /* home list marker */
+  --outline: color-mix(in srgb, var(--text) 30%, transparent); /* diagram box outlines and connectors */
+  --focus: 2px; /* focus ring width; offset is 3px */
+  --tap: 44px; /* smallest touch target on phones */
+  --icon: 18px; /* header icons */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 160ms; /* press */
+  --dur-base: 200ms; /* hover and colour changes */
+  --dur-slow: 300ms; /* screenshot lift */
+  --dur-enter: 500ms; /* one entrance per page */
+  --stagger: 60ms;
+  --lift: 6px; /* screenshot rise on hover */
+  --nudge: 2px; /* arrow on hover */
+  --rise: 12px; /* entrance travel */
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  :root {
+    --gutter: var(--space-16);
+    --inset: var(--gutter);
+    --section-gap: var(--space-80);
+    --case-gap: var(--space-80);
+  }
+}

@@ -1,0 +1,609 @@
+/* Home page styles. Values come from tokens.css; the header and theme toggle are in base.css. */
+
+/* The home page is a column of sections; the space between them is one gap */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding: var(--space-120) var(--inset) 0;
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+/* Statement */
+.h-statement {
+  max-width: 28ch;
+  margin: 0;
+  font-size: var(--fs-statement);
+  line-height: var(--lh-statement);
+  font-weight: var(--w-bold);
+  letter-spacing: var(--track-tight);
+  text-wrap: balance;
+}
+/* Email and CV under the statement */
+.h-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-24);
+  margin: var(--space-32) 0 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+}
+.h-contact a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--soft) 55%, transparent);
+  text-underline-offset: var(--space-4);
+  transition: text-decoration-color var(--dur-base) var(--ease-out);
+}
+.h-contact a:hover {
+  text-decoration-color: currentColor;
+}
+@media (max-width: 640px) {
+  .h-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+}
+.h-statement span {
+  font-weight: var(--w-regular);
+  color: var(--soft);
+}
+
+/* Selected work: a list of projects on the left, a quick view of the active one on the right.
+   Each list item holds its trigger and its quick view; the list is the grid, so the quick views
+   all sit in the right-hand column. On phones and touch screens it becomes an accordion. */
+/* Desktop scrolling settles on three points: the top of the page, the work centred on the
+   screen, and the end of the page. The browser does the snapping, so it follows the
+   trackpad's own momentum in both directions. */
+@media (min-width: 901px) and (hover: hover) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+  .h-top {
+    scroll-snap-align: start;
+  }
+  .h-work {
+    scroll-snap-align: center;
+    scroll-snap-stop: always; /* a fast flick stops here first; the next scroll moves on */
+  }
+  .h-close {
+    scroll-snap-align: end;
+  }
+}
+.h-work-title {
+  margin: 0 0 var(--space-16);
+  font-size: var(--fs-label);
+  font-weight: var(--w-regular);
+  color: var(--soft);
+}
+/* The section is the grid: "Selected work" and the list sit together, centred on the left;
+   the quick views and the skeleton share the right-hand column. */
+.h-work {
+  --list-gap: var(--space-64);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: 1fr auto repeat(4, auto) 1fr;
+  column-gap: var(--list-gap);
+}
+.h-work > .h-work-title {
+  grid-column: 1;
+  grid-row: 2;
+}
+.h-list {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.h-item:nth-child(1) .h-trigger { grid-row: 3; }
+.h-item:nth-child(2) .h-trigger { grid-row: 4; }
+.h-item:nth-child(3) .h-trigger { grid-row: 5; }
+.h-item:nth-child(4) .h-trigger { grid-row: 6; }
+.h-item {
+  display: contents;
+}
+.h-trigger {
+  position: relative;
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-18) 0;
+  border: 0;
+  border-top: var(--line) solid var(--rule);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.h-item:nth-last-child(2) .h-trigger {
+  border-bottom: var(--line) solid var(--rule);
+}
+.h-phrase {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: var(--fs-phrase);
+  font-weight: var(--w-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-title);
+  text-wrap: balance;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+/* A short result-coloured rule draws in before the active phrase */
+.h-phrase::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--space-20) * -1);
+  width: var(--space-10);
+  height: var(--line-strong);
+  background: var(--result);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+/* A thin chevron in the gap between the list and the quick view */
+.h-chev {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--list-gap) / -2 - 3px);
+  margin-top: -6px;
+  flex: none;
+  width: 7px;
+  height: 12px;
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: translateX(calc(var(--space-6) * -1));
+  transition: transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out),
+    stroke var(--dur-base) var(--ease-out);
+}
+/* While the pointer is over the work, everything but the active project steps back */
+.h-work:hover .h-trigger:not(.is-active) {
+  color: var(--soft);
+}
+.h-trigger.is-active .h-phrase {
+  transform: translateX(var(--space-20));
+}
+.h-trigger.is-active .h-phrase::before {
+  transform: scaleX(1);
+}
+.h-trigger.is-active .h-chev {
+  opacity: 1;
+  transform: none;
+  stroke: var(--text);
+}
+
+/* Quick view: every one shares the right-hand column and only the active one shows */
+.h-qv {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: start;
+  position: sticky;
+  top: var(--space-24);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--space-8));
+  transition: opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out),
+    visibility 0s linear var(--dur-base);
+}
+.h-qv.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.h-qv-media {
+  position: relative;
+  aspect-ratio: 16 / 8.8;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--tile);
+}
+.h-shot {
+  position: absolute;
+  left: 8%;
+  bottom: 0;
+  width: 84%;
+  height: auto;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  transform: translateY(calc(6% + var(--lift)));
+  transition: transform var(--dur-enter) var(--ease-out);
+}
+.h-qv.is-active .h-shot {
+  transform: translateY(6%);
+}
+.h-qv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-48);
+  align-items: end;
+  padding-top: var(--space-24);
+}
+.h-qv-head,
+.h-qv-line {
+  grid-column: 1;
+  margin: 0;
+}
+.h-qv-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-12);
+  font-size: var(--fs-large);
+  font-weight: var(--w-bold);
+}
+.h-qv-status {
+  font-size: var(--fs-label);
+  font-weight: var(--w-regular);
+  color: var(--soft);
+}
+.h-qv-line {
+  max-width: 52ch;
+  margin-top: var(--space-8);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--soft);
+}
+.h-qv-metrics {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-32);
+  margin: var(--space-20) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-label);
+  color: var(--soft);
+}
+.h-qv-metrics b {
+  font-weight: var(--w-bold);
+  color: var(--result);
+  font-variant-numeric: tabular-nums;
+}
+.h-qv-more {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--tap);
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--soft) 55%, transparent);
+  text-underline-offset: var(--space-6);
+  transition: text-decoration-color var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .h-qv-more:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Before anything is hovered, a faint outline of a quick view holds the right-hand column */
+.h-skel {
+  pointer-events: none; /* it sits on top of the quick views and must not catch clicks */
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: start;
+  position: sticky;
+  top: var(--space-24);
+  display: grid;
+  gap: var(--space-12);
+  opacity: 0.5;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.h-list:has(.h-qv.is-active) .h-skel {
+  opacity: 0;
+}
+.h-skel > span {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: var(--tile);
+}
+.h-skel-media {
+  aspect-ratio: 16 / 8.8;
+  margin-bottom: var(--space-12);
+  border-radius: var(--radius-lg) !important;
+}
+.h-skel-line {
+  width: 60%;
+  height: var(--space-12);
+}
+.h-skel-name {
+  width: 24%;
+  height: var(--space-16);
+}
+.h-skel-short {
+  width: 36%;
+}
+
+/* Desktop: the quick view and skeleton have a fixed height, with the list centred beside
+   them; the screenshot frame takes whatever the text below it leaves. */
+@media (min-width: 901px) and (hover: hover) {
+  .h-qv,
+  .h-skel {
+    grid-row: 1 / -1;
+    align-self: start;
+    position: relative;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    height: var(--frame-lg);
+  }
+
+  .h-skel {
+    gap: var(--space-12);
+  }
+  .h-qv-inner {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  .h-qv-media,
+  .h-skel-media {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .h-skel-media {
+    margin-bottom: var(--space-4);
+  }
+  /* The screenshot sits by its height, centred, rising from the frame's bottom edge */
+  .h-shot {
+    left: 50%;
+    width: auto;
+    max-width: 84%;
+    height: 82%;
+    object-fit: cover;
+    object-position: top left;
+    transform: translate(-50%, calc(6% + var(--lift)));
+  }
+  .h-qv.is-active .h-shot {
+    transform: translate(-50%, 6%);
+  }
+  .h-qv-body {
+    padding-top: var(--space-16);
+  }
+  .h-qv-metrics {
+    margin-top: var(--space-12);
+  }
+}
+
+/* The list settles in once, on load */
+@media (prefers-reduced-motion: no-preference) {
+  .h-trigger {
+    animation: h-in var(--dur-enter) var(--ease-out) backwards;
+  }
+  .h-item:nth-child(2) .h-trigger {
+    animation-delay: var(--stagger);
+  }
+  .h-item:nth-child(3) .h-trigger {
+    animation-delay: calc(var(--stagger) * 2);
+  }
+  .h-item:nth-child(4) .h-trigger {
+    animation-delay: calc(var(--stagger) * 3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h-trigger {
+    animation: h-fade var(--dur-base) linear backwards;
+  }
+  .h-phrase,
+  .h-phrase::before,
+  .h-chev,
+  .h-shot,
+  .h-qv {
+    transition-property: opacity, color, background-color, border-color, visibility;
+  }
+  .h-qv {
+    transform: none;
+  }
+}
+@keyframes h-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise));
+  }
+}
+@keyframes h-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Accordion: phones, and any screen without a hover pointer */
+@media (max-width: 900px), (hover: none) {
+  .h-work {
+    display: block;
+  }
+  .h-skel {
+    display: none;
+  }
+  .h-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+  .h-item {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--tile);
+  }
+  .h-trigger,
+  .h-item:nth-last-child(2) .h-trigger {
+    min-height: var(--tap);
+    padding: var(--space-20);
+    border: 0;
+  }
+  .h-work:hover .h-trigger:not(.is-active) {
+    color: var(--text);
+  }
+  .h-trigger.is-active .h-phrase {
+    transform: none;
+  }
+  .h-phrase::before {
+    display: none;
+  }
+  /* The chevron sits at the card's end, pointing right when closed and down when open */
+  .h-trigger {
+    justify-content: space-between;
+  }
+  .h-chev {
+    position: static;
+    margin-top: 0;
+    opacity: 1;
+    transform: none;
+  }
+  .h-trigger.is-active .h-chev {
+    transform: rotate(90deg);
+  }
+  .h-qv {
+    position: static;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
+    transition: grid-template-rows var(--dur-slow) var(--ease-out),
+      opacity var(--dur-base) var(--ease-out),
+      visibility 0s linear var(--dur-slow);
+  }
+  .h-qv.is-active {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .h-qv-inner {
+    min-height: 0;
+    padding: 0 var(--space-20) var(--space-20);
+  }
+  .h-qv-media {
+    border-radius: var(--radius-md);
+    background: var(--tile-hover);
+  }
+  .h-qv-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--space-16);
+  }
+  .h-qv-head {
+    display: none; /* the phrase above already names it */
+  }
+  .h-qv-line {
+    margin-top: 0;
+  }
+  .h-qv-more {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: var(--space-12);
+  }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  main {
+    padding-top: var(--space-56);
+  }
+  .h-statement {
+    font-size: var(--fs-statement-phone);
+  }
+}
+
+/* Beyond my role: two cards under the work list */
+.h-beyond-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+.h-card {
+  padding: var(--space-24) var(--space-24) var(--space-28);
+  border-radius: var(--radius-lg);
+  background: var(--tile);
+}
+.h-card-label {
+  margin: 0 0 var(--space-12);
+  font-size: var(--fs-caption);
+  color: var(--soft);
+}
+.h-card h3 {
+  margin: 0 0 var(--space-8);
+  font-family: var(--font-serif);
+  font-size: var(--fs-phrase);
+  font-weight: var(--w-regular);
+  line-height: var(--lh-heading);
+}
+.h-card p:last-child {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--soft);
+}
+@media (max-width: 760px) {
+  .h-beyond-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+  .h-card {
+    padding: var(--space-20);
+  }
+}
+
+/* Work-in-progress notice under the header, across the full page width. Closing it hides it
+   for the rest of the visit (site.js); the head script hides it before paint once closed. */
+.h-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-8) var(--bar-inset);
+  border-block: var(--line) solid var(--notice);
+  background: color-mix(in srgb, var(--notice) 25%, transparent);
+  font-size: var(--fs-label);
+  line-height: var(--lh-ui);
+  color: var(--text);
+}
+.h-notice p {
+  margin: 0;
+}
+.h-notice-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin: calc(var(--space-12) * -1) calc(var(--space-12) * -1) calc(var(--space-12) * -1) 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.h-notice-close svg {
+  width: var(--space-12);
+  height: var(--space-12);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.notice-closed .h-notice {
+  display: none;
+}
